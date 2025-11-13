@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Crecimiento Poblacional - EDO</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Crecimiento Poblacional</h1>
+        <h2>Ecuaciones Diferenciales Ordinarias</h2>
+        
+        <div class="problem-statement">
+            <h3>Problema:</h3>
+            <p>La población de un pueblo crece con una razón proporcional a la población en el tiempo <em>t</em>. 
+            La población inicial de 500 aumenta 15% en 10 años.</p>
+            <ul>
+                <li>¿Cuál será la población pasados 30 años?</li>
+                <li>¿Qué tan rápido está creciendo la población en <em>t</em> = 30?</li>
+            </ul>
+        </div>
+
+        <div class="solution-section">
+            <h3>Datos del Problema:</h3>
+            <div class="data-grid">
+                <div class="data-item">
+                    <label>Población Inicial (P₀):</label>
+                    <input type="number" id="p0" value="500">
+                </div>
+                <div class="data-item">
+                    <label>Tiempo de referencia (años):</label>
+                    <input type="number" id="t1" value="10">
+                </div>
+                <div class="data-item">
+                    <label>Aumento porcentual (%):</label>
+                    <input type="number" id="percentage" value="15">
+                </div>
+                <div class="data-item">
+                    <label>Tiempo objetivo (años):</label>
+                    <input type="number" id="t2" value="30">
+                </div>
+            </div>
+            
+            <button onclick="calcular()">Calcular</button>
+        </div>
+
+        <div id="results" class="results" style="display: none;">
+            <h3>Solución Paso a Paso:</h3>
+            
+            <div class="math-section">
+                <h4>Paso 1: Planteamiento del Modelo</h4>
+                <p>Como la población crece proporcionalmente a la población actual:</p>
+                <div class="math-display" id="edo-model"></div>
+                <p>Donde:</p>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li><span class="math-inline">$P(t)$</span> = población en el tiempo <span class="math-inline">$t$</span></li>
+                    <li><span class="math-inline">$k$</span> = constante de proporcionalidad (tasa de crecimiento)</li>
+                </ul>
+            </div>
+
+            <div class="math-section">
+                <h4>Paso 2: Separación de Variables</h4>
+                <p>Separamos las variables <span class="math-inline">$P$</span> y <span class="math-inline">$t$</span>:</p>
+                <div id="separation-steps"></div>
+            </div>
+
+            <div class="math-section">
+                <h4>Paso 3: Integración</h4>
+                <p>Integramos ambos lados de la ecuación:</p>
+                <div id="integration-steps"></div>
+            </div>
+
+            <div class="math-section">
+                <h4>Paso 4: Solución de la Integral</h4>
+                <div id="integration-solution"></div>
+            </div>
+
+            <div class="math-section">
+                <h4>Paso 5: Despejar P(t)</h4>
+                <div id="solve-for-p"></div>
+            </div>
+
+            <div class="math-section">
+                <h4>Paso 6: Aplicar Condición Inicial</h4>
+                <p>Usando <span class="math-inline" id="initial-condition"></span>:</p>
+                <div id="apply-initial"></div>
+            </div>
+
+            <div class="math-section">
+                <h4>Paso 7: Solución General con P₀</h4>
+                <div class="math-display" id="general-solution"></div>
+            </div>
+
+            <div class="math-section">
+                <h4>Paso 8: Determinar la Constante k</h4>
+                <div id="k-calculation"></div>
+            </div>
+
+            <div class="math-section">
+                <h4>Paso 9: Ecuación Particular del Problema</h4>
+                <div class="math-display" id="particular-equation"></div>
+            </div>
+
+            <div class="answer-box">
+                <h4>📊 Respuestas Finales:</h4>
+                
+                <div class="final-answer">
+                    <p><strong>a) Población en <span class="math-inline" id="time-target"></span> años:</strong></p>
+                    <div id="population-calculation"></div>
+                    <div class="answer" id="population-answer"></div>
+                </div>
+                
+                <div class="final-answer">
+                    <p><strong>b) Velocidad de crecimiento en <span class="math-inline" id="time-target2"></span> años:</strong></p>
+                    <p style="margin: 10px 0;">Recordando que <span class="math-inline">$\frac{dP}{dt} = kP$</span>:</p>
+                    <div id="rate-calculation"></div>
+                    <div class="answer" id="rate-answer"></div>
+                </div>
+            </div>
+
+            <div class="verification">
+                <h4>✓ Verificación:</h4>
+                <div id="verification-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

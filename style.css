@@ -1,0 +1,292 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+    background: #0d1117;
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: #c9d1d9;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 950px;
+    margin: 0 auto;
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    padding: 40px;
+}
+
+h1 {
+    color: #58a6ff;
+    text-align: center;
+    margin-bottom: 8px;
+    font-size: 2.2em;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+h2 {
+    text-align: center;
+    color: #8b949e;
+    margin-bottom: 40px;
+    font-size: 1em;
+    font-weight: 400;
+}
+
+h3 {
+    color: #58a6ff;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #21262d;
+    font-size: 1.5em;
+    font-weight: 600;
+}
+
+h4 {
+    color: #79c0ff;
+    margin-bottom: 12px;
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+.problem-statement {
+    background: #0d1117;
+    padding: 20px;
+    border-radius: 6px;
+    margin-bottom: 30px;
+    border: 1px solid #30363d;
+}
+
+.problem-statement p {
+    margin-bottom: 15px;
+    color: #c9d1d9;
+}
+
+.problem-statement ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 15px;
+}
+
+.problem-statement li {
+    margin-bottom: 10px;
+    padding-left: 24px;
+    position: relative;
+    color: #c9d1d9;
+}
+
+.problem-statement li:before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: #58a6ff;
+    font-weight: bold;
+}
+
+.solution-section {
+    background: #0d1117;
+    padding: 24px;
+    border-radius: 6px;
+    margin-bottom: 30px;
+    border: 1px solid #30363d;
+}
+
+.data-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.data-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.data-item label {
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #8b949e;
+    font-size: 0.9em;
+}
+
+.data-item input {
+    padding: 8px 12px;
+    background: #0d1117;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #c9d1d9;
+    transition: all 0.2s;
+}
+
+.data-item input:focus {
+    outline: none;
+    border-color: #58a6ff;
+    background: #161b22;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #238636;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #2ea043;
+}
+
+button:active {
+    background: #26a641;
+}
+
+.results {
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.math-section {
+    background: #0d1117;
+    padding: 20px;
+    border-radius: 6px;
+    margin-bottom: 24px;
+    border: 1px solid #30363d;
+}
+
+.math-section p {
+    margin-bottom: 12px;
+    color: #c9d1d9;
+}
+
+.math-section ul {
+    margin: 10px 0;
+    color: #8b949e;
+}
+
+.answer-box {
+    background: #0d1117;
+    padding: 24px;
+    border-radius: 6px;
+    margin-bottom: 24px;
+    border: 1px solid #1f6feb;
+}
+
+.answer {
+    font-size: 1.2em;
+    color: #58a6ff;
+    font-weight: 500;
+    margin: 12px 0;
+    padding: 16px;
+    background: #161b22;
+    border-radius: 6px;
+    border: 1px solid #30363d;
+}
+
+.final-answer {
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #21262d;
+}
+
+.final-answer:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.verification {
+    background: #0d1117;
+    padding: 20px;
+    border-radius: 6px;
+    border: 1px solid #238636;
+}
+
+.verification p {
+    color: #c9d1d9;
+}
+
+strong {
+    color: #58a6ff;
+    font-weight: 600;
+}
+
+em {
+    color: #79c0ff;
+    font-style: italic;
+}
+
+/* Estilos para ecuaciones matemáticas */
+.math-display {
+    background: #161b22;
+    padding: 20px;
+    margin: 16px 0;
+    border-radius: 6px;
+    border: 1px solid #30363d;
+    overflow-x: auto;
+    text-align: center;
+}
+
+.math-inline {
+    display: inline-block;
+    margin: 0 2px;
+}
+
+.katex {
+    font-size: 1.1em;
+}
+
+.katex-display {
+    margin: 1em 0;
+}
+
+.math-step {
+    background: #161b22;
+    padding: 16px;
+    margin: 12px 0;
+    border-radius: 6px;
+    border: 1px solid #30363d;
+}
+
+.answer .katex {
+    color: #58a6ff;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 20px 10px;
+    }
+    
+    .container {
+        padding: 24px;
+    }
+    
+    h1 {
+        font-size: 1.8em;
+    }
+    
+    .data-grid {
+        grid-template-columns: 1fr;
+    }
+}
